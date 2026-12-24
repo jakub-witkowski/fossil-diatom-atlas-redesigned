@@ -11,10 +11,10 @@
         "doctrine/doctrine-bundle": "^3.3",
         "doctrine/doctrine-migrations-bundle": "^4.0",
         "doctrine/orm": "^3.7.2",
-        "pagerfanta/doctrine-orm-adapter": "^4.9",
-        "pagerfanta/twig": "^4.9",
+        "pagerfanta/doctrine-orm-adapter": "^4.12",
+        "pagerfanta/twig": "^4.12",
         "phpdocumentor/reflection-docblock": "^6.0",
-        "phpstan/phpdoc-parser": "^2.3",
+        "phpstan/phpdoc-parser": "^2.6.1",
         "symfony/asset": "8.1.*",
         "symfony/asset-mapper": "8.1.*",
         "symfony/console": "8.1.*",
@@ -29,8 +29,8 @@
         "symfony/twig-bundle": "8.1.*",
         "symfony/yaml": "8.1.*",
         "symfonycasts/tailwind-bundle": "^1.0",
-        "twig/extra-bundle": "^2.12|^3.0",
-        "twig/twig": "^2.12|^3.30"
+        "twig/extra-bundle": "^2.12|^3.32",
+        "twig/twig": "^2.12|^3.32.1"
     },
     "config": {
         "allow-plugins": {
