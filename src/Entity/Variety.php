@@ -99,6 +99,7 @@ class Variety extends Taxon
     public function printTaxonInfo(): string
     {
          $taxonInfo =
+            strtoupper($this->getMicrofossilGroup()) . ' | ' .
             $this->getGenusNameForVariety() . ' ' .
             $this->getSpeciesNameForVariety() . ' ' .
             $this->getSpeciesAuthorityForVariety() . ' var. ' .

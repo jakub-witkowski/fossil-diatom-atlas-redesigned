@@ -69,6 +69,7 @@ class Species extends Taxon
     public function printTaxonInfo(): string
     {
         $taxonInfo =
+            strtoupper($this->getMicrofossilGroup()) . ' | ' .
             $this->getGenusNameForSpecies() . ' ' .
             $this->getSpeciesName() . ' ' .
             $this->getSpeciesAuthority() . ' (' .
