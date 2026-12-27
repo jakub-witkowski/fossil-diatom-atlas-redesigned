@@ -100,10 +100,12 @@ class Variety extends Taxon
     {
          $taxonInfo =
             strtoupper($this->getMicrofossilGroup()) . ' | ' .
+            '<i>' .
             $this->getGenusNameForVariety() . ' ' .
-            $this->getSpeciesNameForVariety() . ' ' .
+            $this->getSpeciesNameForVariety() . '</i> ' .
             $this->getSpeciesAuthorityForVariety() . ' var. ' .
-            $this->getVarietyName() . ' ' .
+            '<i>' .
+            $this->getVarietyName() . '</i> ' .
             $this->getVarietyAuthority() . ' (' .
             $this->getVarietyPublicationDate() . ')'
         ;

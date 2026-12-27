@@ -55,7 +55,8 @@ class Genus extends Taxon
     {
         $taxonInfo =
             strtoupper($this->getMicrofossilGroup()) . ' | ' .
-            $this->getGenusName() . ' sp.'
+            '<i>' .
+            $this->getGenusName() . '</i> sp.'
         ;
 
         return $taxonInfo;

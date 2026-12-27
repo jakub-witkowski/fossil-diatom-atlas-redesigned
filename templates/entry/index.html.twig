@@ -1,0 +1,37 @@
+{% extends 'atlas_base.html.twig' %}
+
+{% block body %}
+<div class="lg:flex lg:items-center w-full">
+    <div class="p-2 lg:p-4 lg:w-3/5">
+        <img class="rounded-lg shadow-xl" src= {{ asset('images/atlas/'~photo.getFilename~'') }} alt="Photo of the diatom {{ photo.getTaxon.printTaxonName }}">
+    </div>
+
+    <div class="p-2 text-lg/8 lg:p-4 lg:w-2/5 lg:text-xl/10 font-medium">
+        <div>
+            <span><strong>{{ photo.getTaxon.printTaxonInfo|raw }}</strong></span>
+        </div>
+
+        <div>
+            <span><strong>Comment:</strong> {{ photo.getDescription|raw }}.</span>
+        </div>
+
+        <div>
+            <span>
+                <strong>Details:</strong>{{ photo.printLocalityAndAgeForPhoto }}.
+            </span>
+        </div>
+
+        <div>
+            <span><strong>Photographed using:</strong> {{ photo.printMicroscopeAndTechniqueForPhoto }}. </span>
+        </div>
+
+        <div>
+            <span><strong>Direct link to this page:</strong> {{ url }} </span>
+        </div>
+
+        <div>
+            <span><strong><a href="{{photo.getTaxon.getDiatombase}}" target="_blank">DiatomBase link (opens in new tab)</strong></a></span>
+        </div>
+    </div>
+</div>
+{% endblock %}

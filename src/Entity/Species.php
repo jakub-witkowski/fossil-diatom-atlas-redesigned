@@ -70,8 +70,9 @@ class Species extends Taxon
     {
         $taxonInfo =
             strtoupper($this->getMicrofossilGroup()) . ' | ' .
+            '<i>' .
             $this->getGenusNameForSpecies() . ' ' .
-            $this->getSpeciesName() . ' ' .
+            $this->getSpeciesName() . '</i> ' .
             $this->getSpeciesAuthority() . ' (' .
             $this->getSpeciesPublicationDate() . ')'
         ;
