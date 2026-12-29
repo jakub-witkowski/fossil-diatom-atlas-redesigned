@@ -38,6 +38,27 @@ class PhotoRepository extends ServiceEntityRepository
         return (int) $qb->getQuery()->getSingleScalarResult();
     }
 
+    public function howManyOtherSilicofossilPhotos(): int
+    {
+        $qbEbridians = $this->createQueryBuilder('photo')
+            ->select('COUNT(photo.taxon)')
+            ->join('photo.taxon', 'taxon')
+            ->andWhere('taxon.microfossilGroup = :val')
+            ->setParameter('val', 'ebridian')
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        $qbSilicoflagellates = $this->createQueryBuilder('photo')
+            ->select('COUNT(photo.taxon)')
+            ->join('photo.taxon', 'taxon')
+            ->andWhere('taxon.microfossilGroup = :val')
+            ->setParameter('val', 'silicoflagellate')
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        return (int) $qbEbridians + $qbSilicoflagellates;
+    }
+
 //    /**
 //     * @return Photo[] Returns an array of Photo objects
 //     */

@@ -17,13 +17,19 @@ class AtlasHomepageController extends AbstractController
     public function index(EntityManagerInterface $em): Response
     {
         $taxonRepository = $em->getRepository(Taxon::class);
-        $taxa = $taxonRepository->howManyDiatomTaxa();
-
-        $generaRepository = $em->getRepository(Genus::class);
-        $genera = $generaRepository->count();
+        $diatomTaxa = $taxonRepository->howManyDiatomTaxa();
 
         $photoRepository = $em->getRepository(Photo::class);
         $diatomPhotos = $photoRepository->howManyDiatomPhotos();
+
+        $taxonRepository = $em->getRepository(Taxon::class);
+        $ebridianTaxa = $taxonRepository->howManyEbridianTaxa();
+
+        $taxonRepository = $em->getRepository(Taxon::class);
+        $silicoflagellateTaxa = $taxonRepository->howManySilicoflagellateTaxa();
+
+        $photoRepository = $em->getRepository(Photo::class);
+        $otherSilicofossilPhotos = $photoRepository->howManyOtherSilicofossilPhotos();
 
         // $updateRepository = $em->getRepository(Update::class);
         // $updates = $updateRepository->findBy([], [
@@ -34,9 +40,11 @@ class AtlasHomepageController extends AbstractController
 
         return $this->render('atlas_homepage/index.html.twig', [
             'controller_name' => 'AtlasHomepageController',
-            'taxa' => $taxa,
-            'genera' => $genera,
-            'diatomPhotos' => $diatomPhotos,
+            'diatom_taxa' => $diatomTaxa,
+            'diatom_photos' => $diatomPhotos,
+            'ebridian_taxa' => $ebridianTaxa,
+            'silicoflagellate_taxa' => $silicoflagellateTaxa,
+            'other_silicofossil_photos' => $otherSilicofossilPhotos,
             // 'updates' => $updates,
             'year' => $year
         ]);
