@@ -59,6 +59,15 @@ class PhotoRepository extends ServiceEntityRepository
         return (int) $qbEbridians + $qbSilicoflagellates;
     }
 
+    public function sortPublishedPhotosByDate() : QueryBuilder
+    {
+        $qb = $this->createQueryBuilder('photo')
+            ->andWhere('photo.isPublished = 1')
+            ->addOrderBy('photo.id', 'DESC');
+
+        return $qb;
+    }
+
 //    /**
 //     * @return Photo[] Returns an array of Photo objects
 //     */
