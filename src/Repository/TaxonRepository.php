@@ -16,6 +16,36 @@ class TaxonRepository extends ServiceEntityRepository
         parent::__construct($registry, Taxon::class);
     }
 
+    public function howManyDiatomTaxa(): int
+    {
+        $qb = $this->createQueryBuilder('taxon')
+            ->select('COUNT (DISTINCT taxon.displayedName)')
+            ->andWhere('taxon.microfossilGroup = :val')
+            ->setParameter('val', 'diatom');
+
+        return (int) $qb->getQuery()->getSingleScalarResult();
+    }
+
+    public function howManySilicoflagellateTaxa(): int
+    {
+        $qb = $this->createQueryBuilder('taxon')
+            ->select('COUNT (DISTINCT taxon.displayedName)')
+            ->andWhere('taxon.microfossilGroup = :val')
+            ->setParameter('val', 'silicoflagellate');
+
+        return (int) $qb->getQuery()->getSingleScalarResult();
+    }
+
+    public function howManyEbridianTaxa(): int
+    {
+        $qb = $this->createQueryBuilder('taxon')
+            ->select('COUNT (DISTINCT taxon.displayedName)')
+            ->andWhere('taxon.microfossilGroup = :val')
+            ->setParameter('val', 'ebridian');
+
+        return (int) $qb->getQuery()->getSingleScalarResult();
+    }
+
     //    /**
     //     * @return Taxon[] Returns an array of Taxon objects
     //     */

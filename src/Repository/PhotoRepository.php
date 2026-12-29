@@ -27,6 +27,17 @@ class PhotoRepository extends ServiceEntityRepository
         return $qb;
     }
 
+    public function howManyDiatomPhotos(): int
+    {
+        $qb = $this->createQueryBuilder('photo')
+            ->select('COUNT(photo.taxon)')
+            ->join('photo.taxon', 'taxon')
+            ->andWhere('taxon.microfossilGroup = :val')
+            ->setParameter('val', 'diatom');
+
+        return (int) $qb->getQuery()->getSingleScalarResult();
+    }
+
 //    /**
 //     * @return Photo[] Returns an array of Photo objects
 //     */

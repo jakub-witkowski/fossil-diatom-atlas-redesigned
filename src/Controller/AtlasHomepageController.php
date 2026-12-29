@@ -4,7 +4,7 @@ namespace App\Controller;
 
 use App\Entity\Genus;
 use App\Entity\Photo;
-use App\Entity\Species;
+use App\Entity\Taxon;
 use App\Entity\Update;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -16,14 +16,14 @@ class AtlasHomepageController extends AbstractController
     #[Route('/', name: 'app_atlas_homepage', methods: 'GET')]
     public function index(EntityManagerInterface $em): Response
     {
-        $speciesRepository = $em->getRepository(Species::class);
-        $species = $speciesRepository->count();
+        $taxonRepository = $em->getRepository(Taxon::class);
+        $taxa = $taxonRepository->howManyDiatomTaxa();
 
         $generaRepository = $em->getRepository(Genus::class);
         $genera = $generaRepository->count();
 
         $photoRepository = $em->getRepository(Photo::class);
-        $photos = $photoRepository->count();
+        $diatomPhotos = $photoRepository->howManyDiatomPhotos();
 
         // $updateRepository = $em->getRepository(Update::class);
         // $updates = $updateRepository->findBy([], [
@@ -34,9 +34,9 @@ class AtlasHomepageController extends AbstractController
 
         return $this->render('atlas_homepage/index.html.twig', [
             'controller_name' => 'AtlasHomepageController',
-            'species' => $species,
+            'taxa' => $taxa,
             'genera' => $genera,
-            'photos' => $photos,
+            'diatomPhotos' => $diatomPhotos,
             // 'updates' => $updates,
             'year' => $year
         ]);
