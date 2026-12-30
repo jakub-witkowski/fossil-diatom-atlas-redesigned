@@ -68,6 +68,36 @@ class PhotoRepository extends ServiceEntityRepository
         return $qb;
     }
 
+    public function findPhotosByGenus($genus)
+    {
+        return $this->createQueryBuilder('photo')
+            ->andWhere('photo.isPublished = 1')
+            ->join('photo.taxon', 'taxon')
+            ->join('taxon.genus', 'genus')
+            ->join('taxon.species', 'species')
+            ->andWhere('genus.name = :searchTerm')
+            ->setParameter('searchTerm', $genus)
+            ->addOrderBy('species.name', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function findPhotosByAge($relativeAgeId)
+    {
+        return $this->createQueryBuilder('photo')
+            ->andWhere('photo.isPublished = 1')
+            ->join('photo.taxon', 'taxon')
+//            ->join('taxon.genus', 'genus')
+//            ->join('taxon.species', 'species')
+            ->join('photo.relativeAge', 'relativeAge')
+            ->andWhere('relativeAge.id = :searchTerm')
+            ->setParameter('searchTerm', $relativeAgeId)
+//            ->addOrderBy('genus.name')
+            ->addOrderBy('taxon.displayedName', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
 //    /**
 //     * @return Photo[] Returns an array of Photo objects
 //     */
