@@ -15,7 +15,11 @@
             <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
 
 {#            <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />#}
-{#            <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>#}
+            <script
+                src="https://code.jquery.com/jquery-4.1.0.js"
+                integrity="sha256-P4IlcYIfOn3YB0zga4ZJhrt/OdwjOrKSQsdxQykVcM4="
+                crossorigin="anonymous">
+            </script>
         {% endblock %}
     </head>
 
@@ -95,11 +99,21 @@
                                                     All taxa by publication date
                                                 </a>
                                             </li>
-{#                                            <li>#}
-{#                                                 <a href="{{ path('app_by_popularity') }}" class="text-gray-700 hover:text-gray-500">#}
-{#                                                    By popularity#}
-{#                                                </a>#}
-{#                                            </li>#}
+                                            <li>
+                                                 <a href="{{ path('app_diatoms') }}" class="text-gray-700 hover:text-gray-500">
+                                                    Diatoms only (by genus and species)
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="{{ path('app_ebridians') }}" class="text-gray-700 hover:text-gray-500">
+                                                    Ebridians only (by genus and species)
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="{{ path('app_silicoflagellates') }}" class="text-gray-700 hover:text-gray-500">
+                                                    Silicoflagellates only (by genus and species)
+                                                </a>
+                                            </li>
                                         </ul>
                                     </div>
                                 </div>

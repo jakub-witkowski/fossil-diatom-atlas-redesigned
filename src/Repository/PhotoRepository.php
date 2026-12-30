@@ -98,6 +98,42 @@ class PhotoRepository extends ServiceEntityRepository
             ->getResult();
     }
 
+    public function sortDiatomPhotosByTaxon(): QueryBuilder
+    {
+        $qb = $this->createQueryBuilder('photo')
+            ->andWhere('photo.isPublished = 1')
+            ->join('photo.taxon', 'taxon')
+            ->andWhere('taxon.microfossilGroup = :val')
+            ->setParameter('val', 'diatom')
+            ->addOrderBy('taxon.displayedName');
+
+        return $qb;
+    }
+
+    public function sortSilicoflagellatePhotosByTaxon(): QueryBuilder
+    {
+        $qb = $this->createQueryBuilder('photo')
+            ->andWhere('photo.isPublished = 1')
+            ->join('photo.taxon', 'taxon')
+            ->andWhere('taxon.microfossilGroup = :val')
+            ->setParameter('val', 'silicoflagellate')
+            ->addOrderBy('taxon.displayedName');
+
+        return $qb;
+    }
+
+    public function sortEbridianPhotosByTaxon(): QueryBuilder
+    {
+        $qb = $this->createQueryBuilder('photo')
+            ->andWhere('photo.isPublished = 1')
+            ->join('photo.taxon', 'taxon')
+            ->andWhere('taxon.microfossilGroup = :val')
+            ->setParameter('val', 'ebridian')
+            ->addOrderBy('taxon.displayedName');
+
+        return $qb;
+    }
+
 //    /**
 //     * @return Photo[] Returns an array of Photo objects
 //     */
