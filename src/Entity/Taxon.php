@@ -40,6 +40,9 @@ class Taxon
     #[ORM\Column(length: 255)]
     private ?string $microfossilGroup = null;
 
+    #[ORM\Column(length: 255)]
+    private ?string $taxonGenus = null;
+
     public function __construct()
     {
         $this->photos = new ArrayCollection();
@@ -132,6 +135,18 @@ class Taxon
     public function setMicrofossilGroup(string $microfossilGroup): static
     {
         $this->microfossilGroup = $microfossilGroup;
+
+        return $this;
+    }
+
+    public function getTaxonGenus(): ?string
+    {
+        return $this->taxonGenus;
+    }
+
+    public function setTaxonGenus(string $taxonGenus): static
+    {
+        $this->taxonGenus = $taxonGenus;
 
         return $this;
     }

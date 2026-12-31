@@ -16,7 +16,7 @@ class TaxaListController extends AbstractController
         $year = date('Y');
 
         return $this->render('taxa_list/index.html.twig', [
-            'selectTaxon' => $form->createView(),
+            'form' => $form->createView(),
             'year'=>$year
         ]);
     }

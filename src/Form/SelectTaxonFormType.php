@@ -1,6 +1,7 @@
 <?php
 namespace App\Form;
 
+use App\Entity\GenusList;
 use App\Entity\Taxon;
 //use App\Entity\Species;
 //use App\Entity\Genus;
@@ -16,13 +17,12 @@ class SelectTaxonFormType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options) : void
     {
         $builder
-            ->add('name', EntityType::class, [
-                'class' => Taxon::class,
-                'choice_label' => 'displayedName',
+            ->add('taxon', EntityType::class, [
+                'class' => GenusList::class,
+                'choice_label' => 'genusName',
                 'query_builder' => function (EntityRepository $er): QueryBuilder {
-                    return $er->createQueryBuilder('t')
-//                        ->join('t.genus', 'g')
-                        ->orderBy('t.displayedName', 'ASC');
+                    return $er->createQueryBuilder('gl')
+                        ->orderBy('gl.genusName', 'ASC');
                 },
                 'label' => 'Taxon name:',
                 'placeholder' => 'Select taxon...',
