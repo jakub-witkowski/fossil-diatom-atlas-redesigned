@@ -6,11 +6,12 @@
     {% for photo in photos %}
         <div class="text-center text-gray-700 hover:text-gray-500">
             <a href= {{ path('app_entry', {'id': photo.id}) }}>
-                <img class="rounded-lg shadow-xl" src={{ asset('images/atlas/'~photo.getFilename~'') }} /></a>
+                <img class="rounded-lg shadow-xl" src={{ asset('images/atlas/'~photo.getFilename~'') }} />
 
                 <div class="text-lg lg:text-xl py-2 lg:py-4">
-                    <span class="py-4 text-xl"><i>{{ photo.getTaxon.getGenus.getName }} {{ photo.getTaxon.getSpecies.getName }}</i> {{ photo.getTaxon.getSpecies.getAuthority }} ({{ photo.getTaxon.getSpecies.getDateProposed }})</span>
+                    <span>{{ photo.getTaxon.getDisplayedName|raw }} </span>
                 </div>
+            </a>
         </div>
     {% endfor %}
 </div>

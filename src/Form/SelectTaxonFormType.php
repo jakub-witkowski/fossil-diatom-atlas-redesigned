@@ -17,7 +17,7 @@ class SelectTaxonFormType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options) : void
     {
         $builder
-            ->add('taxon', EntityType::class, [
+            ->add('name', EntityType::class, [
                 'class' => GenusList::class,
                 'choice_label' => 'genusName',
                 'query_builder' => function (EntityRepository $er): QueryBuilder {
@@ -26,7 +26,6 @@ class SelectTaxonFormType extends AbstractType
                 },
                 'label' => 'Taxon name:',
                 'placeholder' => 'Select taxon...',
-//                'autocomplete' => false,
             ])
         ;
     }

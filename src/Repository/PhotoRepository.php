@@ -73,11 +73,9 @@ class PhotoRepository extends ServiceEntityRepository
         return $this->createQueryBuilder('photo')
             ->andWhere('photo.isPublished = 1')
             ->join('photo.taxon', 'taxon')
-            ->join('taxon.genus', 'genus')
-            ->join('taxon.species', 'species')
-            ->andWhere('genus.name = :searchTerm')
+            ->andWhere('taxon.taxonGenus = :searchTerm')
             ->setParameter('searchTerm', $genus)
-            ->addOrderBy('species.name', 'ASC')
+//            ->addOrderBy('species.name', 'ASC')
             ->getQuery()
             ->getResult();
     }

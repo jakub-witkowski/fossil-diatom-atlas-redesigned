@@ -10,18 +10,18 @@ use Symfony\Component\Routing\Attribute\Route;
 class TaxonController extends AbstractController
 {
     #[Route('/taxon/{genus}', name: 'app_taxon', methods: 'GET')]
-    public function index(PhotoRepository $photoRepository, string $taxon): Response
+    public function index(PhotoRepository $photoRepository, string $genus): Response
     {
-        $photos = $photoRepository->findPhotosByTaxon($taxon);
+        $photos = $photoRepository->findPhotosByGenus($genus);
 
         if (!$photos) {
-            throw $this->createNotFoundException('Taxon not found');
+            throw $this->createNotFoundException('Genus not found');
         }
 
         return $this->render('taxon/index.html.twig', [
             'controller_name' => 'TaxonController',
             'photos' => $photos,
-            'taxon' => $taxon,
+            'genus' => $genus,
         ]);
     }
 }
