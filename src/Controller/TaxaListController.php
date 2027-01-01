@@ -9,7 +9,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class TaxaListController extends AbstractController
 {
-    #[Route('/taxa-list', name: 'app_taxa_list')]
+    #[Route('/taxa-list', name: 'app_taxa_list', methods: 'GET')]
     public function index(): Response
     {
         $form = $this->createForm(SelectTaxonFormType::class);
